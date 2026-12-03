@@ -2090,6 +2090,39 @@ public:
     }
 };
 
+// 717. 1-bit and 2-bit Characters
+
+class Solution {
+public:
+    bool isOneBitCharacter(vector<int>& bits) {
+        int i = 0;
+        while (i < bits.size() - 1) {
+            i += bits[i] + 1;
+        }
+        return i == bits.size() - 1;
+    }
+};
+
+
+// 724. Find Pivot Index
+class Solution {
+public:
+    int pivotIndex(vector<int>& nums) {
+        int total = accumulate(nums.begin(), nums.end(), 0);
+        int leftTotal = 0;
+
+        for (int i = 0; i < nums.size(); ++i) {
+            int rightTotal = total - leftTotal - nums[i];
+            if (rightTotal == leftTotal) {
+                return i;
+            }
+            leftTotal += nums[i];
+        }
+
+        return -1;        
+    }
+};
+
 
 // # # # # ## # # # ## # # # ## # # # ## # # # ## # # # ## # # # ## # # # #
 

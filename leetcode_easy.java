@@ -2112,7 +2112,39 @@ class Solution {
     }
 }
 
+// 717. 1-bit and 2-bit Characters
+class Solution {
 
+    public boolean isOneBitCharacter(int[] bits) {
+        int i = 0;
+        while (i < bits.length - 1) {
+            i += bits[i] + 1;
+        }
+        return i == bits.length - 1;
+    }
+}
+
+// 724. Find Pivot Index
+
+class Solution {
+    public int pivotIndex(int[] nums) {
+        int total = 0;
+        for (int num : nums) {
+            total += num;
+        }
+        
+        int leftTotal = 0;
+        for (int i = 0; i < nums.length; i++) {
+            int rightTotal = total - leftTotal - nums[i];
+            if (rightTotal == leftTotal) {
+                return i;
+            }
+            leftTotal += nums[i];
+        }
+
+        return -1;        
+    }
+}
 
 
 //# # # # ## # # # ## # # # ## # # # ## # # # ## # # # ## # # # #
