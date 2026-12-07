@@ -1659,6 +1659,37 @@ class Solution(object):
 
 
 
+#744. Find Smallest Letter Greater Than Target
+ class Solution:
+    def nextGreatestLetter(self, letters: List[str], target: str) -> str:
+        res = letters[0]
+        flag = False
+
+        for ch in letters:
+            if not flag:
+                if ch > target:
+                    res = ch
+                    flag = not flag
+            else:
+                if ch > target and ch < res:
+                    res = ch
+
+        return res
+
+
+#746. Min Cost Climbing Stairs
+ class Solution:
+    def minCostClimbingStairs(self, cost: List[int]) -> int:
+        cost.append(0) # top [10,15,20,0]
+        
+        for i in range(len(cost) - 4, -1, -1):
+            cost[i] += min(cost[i+1], cost[i+2])
+            
+        return min(cost[0], cost[1])
+
+
+
+
 
 
 

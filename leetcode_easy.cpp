@@ -2175,6 +2175,43 @@ public:
     }
 };
 
+//744. Find Smallest Letter Greater Than Target
+ char nextGreatestLetter(char* letters, int lettersSize, char target) {
+    char res = letters[0];
+    int flag = 0;
+
+    for (int i = 0; i < lettersSize; i++) {
+        char ch = letters[i];
+        if (!flag) {
+            if (ch > target) {
+                res = ch;
+                flag = 1;
+            }
+        } else {
+            if (ch > target && ch < res) res = ch;
+        }
+    }
+
+    return res;
+}
+
+
+//746. Min Cost Climbing Stairs
+class Solution {
+public:
+    int minCostClimbingStairs(vector<int>& cost) {
+        int n = cost.size();
+        cost.push_back(0); // Append 0 for the top step
+
+        for (int i = n - 3; i >= 0; i--) {
+            cost[i] += min(cost[i + 1], cost[i + 2]);
+        }
+
+        return min(cost[0], cost[1]);        
+    }
+};
+
+
 
 
 // # # # # ## # # # ## # # # ## # # # ## # # # ## # # # ## # # # ## # # # #

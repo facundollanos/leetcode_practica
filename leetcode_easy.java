@@ -2200,6 +2200,7 @@ class Solution {
             if (c >= 1) {
                 dfs(image, r, c - 1, color, newColor);
             }
+
             if (r + 1 < image.length) {
                 dfs(image, r + 1, c, color, newColor);
             }
@@ -2207,6 +2208,45 @@ class Solution {
                 dfs(image, r, c + 1, color, newColor);
             }
         }
+    }
+}
+
+// 744. Find Smallest Letter Greater Than Target
+class Solution {
+    public char nextGreatestLetter(char[] letters, char target) {
+        char res = letters[0];
+        boolean flag = false;
+
+        for(char ch : letters){
+            if(!flag){
+                if(ch > target){
+                    res = ch;
+                    flag = !flag;
+                }
+            } else {
+                if(ch > target && ch < res)res = ch;
+            }
+        }
+
+        return res;
+    }
+}
+
+
+//746. Min Cost Climbing Stairs
+ class Solution {
+    public int minCostClimbingStairs(int[] cost) {
+        int n = cost.length;
+        int[] dp = new int[n];
+
+        dp[0] = cost[0];
+        dp[1] = cost[1];
+
+        for (int i = 2; i < n; i++) {
+            dp[i] = cost[i] + Math.min(dp[i - 1], dp[i - 2]);
+        }
+
+        return Math.min(dp[n - 1], dp[n - 2]);
     }
 }
 
