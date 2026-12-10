@@ -1689,6 +1689,28 @@ class Solution(object):
 
 
 
+# 771. Jewels and Stones
+def numJewelsInStones(self, J, S):
+        setJ = set(J)
+        return sum(s in setJ for s in S)
+
+
+#783. Minimum Distance Between BST Nodes
+ class Solution(object):
+    pre = -float('inf')
+    res = float('inf')
+
+    def minDiffInBST(self, root):
+        if root.left:
+            self.minDiffInBST(root.left)
+        self.res = min(self.res, root.val - self.pre)
+        self.pre = root.val
+        if root.right:
+            self.minDiffInBST(root.right)
+        return self.res
+
+
+
 
 
 

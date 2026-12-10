@@ -2251,6 +2251,31 @@ class Solution {
 }
 
 
+// 771. Jewels and Stones
+    public int numJewelsInStones(String J, String S) {
+        int res = 0;
+        Set setJ = new HashSet();
+        for (char j: J.toCharArray())
+            setJ.add(j);
+        for (char s: S.toCharArray())
+            if (setJ.contains(s)) res++;
+        return res;
+    }
+
+
+//783. Minimum Distance Between BST Nodes
+ class Solution {
+    Integer res = Integer.MAX_VALUE, pre = null;
+    public int minDiffInBST(TreeNode root) {
+        if (root.left != null) minDiffInBST(root.left);
+        if (pre != null) res = Math.min(res, root.val - pre);
+        pre = root.val;
+        if (root.right != null) minDiffInBST(root.right);
+        return res;
+    }
+}
+
+
 
 //# # # # ## # # # ## # # # ## # # # ## # # # ## # # # ## # # # #
 

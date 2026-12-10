@@ -2211,6 +2211,29 @@ public:
     }
 };
 
+// 771. Jewels and Stones
+
+    int numJewelsInStones(string J, string S) {
+        int res = 0;
+        unordered_set<char> setJ(J.begin(), J.end());
+        for (char s : S)
+            if (setJ.count(s)) res++;
+        return res;
+    }
+
+// 783. Minimum Distance Between BST Nodes
+class Solution {
+  public:
+    int res = INT_MAX, pre = -1;
+    int minDiffInBST(TreeNode* root) {
+        if (root->left != NULL) minDiffInBST(root->left);
+        if (pre >= 0) res = min(res, root->val - pre);
+        pre = root->val;
+        if (root->right != NULL) minDiffInBST(root->right);
+        return res;
+    }
+};
+
 
 
 
