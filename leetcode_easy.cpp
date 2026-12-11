@@ -2235,6 +2235,48 @@ class Solution {
 };
 
 
+// 796. Rotate String
+
+class Solution {
+public:
+    bool rotateString(string s, string goal) {
+        if (s.length() != goal.length()) return false;
+        int length = s.length();
+
+        // Try all possible rotations of the string
+        for (int rotationCount = 0; rotationCount < length; ++rotationCount) {
+            // Perform one rotation
+            rotate(s.begin(), s.begin() + 1, s.end());
+            if (s == goal) return true;
+        }
+        return false;
+    }
+};
+
+
+//804. Unique Morse Code Words
+ 
+class Solution {
+public:
+    int uniqueMorseRepresentations(vector<string>& words) {
+        string x[] = {".-","-...","-.-.","-..",".","..-.","--.","....","..",".---","-.-",".-..","--","-.","---",".--.","--.-",".-.","...","-","..-","...-",".--","-..-","-.--","--.."};
+        unordered_map<string,int> y;
+        int cnt=0;
+        for(int i=0;i<words.size();i++){
+            string z="";
+            for(int j=0;j<words[i].size();j++){
+                z+=x[words[i][j]-'a'];
+            }
+            if(y[z]!=1){
+                y[z]=1;
+                cnt++;
+            }
+        }
+        return cnt;
+    }
+};
+
+
 
 
 // # # # # ## # # # ## # # # ## # # # ## # # # ## # # # ## # # # ## # # # #

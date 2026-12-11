@@ -1711,7 +1711,36 @@ def numJewelsInStones(self, J, S):
 
 
 
+# 796. Rotate String
 
+class Solution:
+    def rotateString(self, s: str, goal: str) -> bool:
+        if len(s) != len(goal):
+            return False
+        length = len(s)
+
+        # Try all possible rotations of the string
+        for _ in range(length):
+            # Perform one rotation
+            s = s[1:] + s[0]
+            if s == goal:
+                return True
+        return False
+
+
+    #804. Unique Morse Code Words
+ 
+class Solution(object):
+    def uniqueMorseRepresentations(self, words):
+        MORSE = [".-","-...","-.-.","-..",".","..-.","--.",
+                 "....","..",".---","-.-",".-..","--","-.",
+                 "---",".--.","--.-",".-.","...","-","..-",
+                 "...-",".--","-..-","-.--","--.."]
+
+        seen = {"".join(MORSE[ord(c) - ord('a')] for c in word)
+                for word in words}
+
+        return len(seen)
 
 
 
