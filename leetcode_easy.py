@@ -1742,6 +1742,29 @@ class Solution(object):
 
         return len(seen)
 
+# 806. Number of Lines To Write String
+class Solution(object):
+    def numberOfLines(self, widths, S):
+        lines, width = 1, 0
+        for c in S:
+            w = widths[ord(c) - ord('a')]
+            width += w
+            if width > 100:
+                lines += 1
+                width = w
+
+        return lines, width
+
+
+# 812. Largest Triangle Area
+class Solution(object):
+    def largestTriangleArea(self, points):
+        def area(p, q, r):
+            return .5 * abs(p[0]*q[1]+q[0]*r[1]+r[0]*p[1]
+                           -p[1]*q[0]-q[1]*r[0]-r[1]*p[0])
+
+        return max(area(*triangle)
+            for triangle in itertools.combinations(points, 3))
 
 
 

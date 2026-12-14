@@ -2277,6 +2277,53 @@ public:
 };
 
 
+// 806. Number of Lines To Write String
+
+class Solution {
+public:
+    vector<int> numberOfLines(vector<int>& widths, string s) {
+        int line = 1;
+        int sum = 0;
+        
+        for(int i = 0; i < s.size(); i++) {
+            int c = s[i] - 'a';
+            sum += widths[c];
+            
+            // If the current character pushes the line over 100 units,
+            // it must be written on the start of the next line.
+            if(sum > 100) {
+                line++;
+                sum = widths[c]; 
+            }
+        }
+        
+        return {line, sum};
+    }
+};
+
+// 812. Largest Triangle Area
+
+class Solution {
+public:
+    double largestTriangleArea(vector<vector<int>>& points) {
+        const int n=points.size();
+        double maxArea=0;
+        for(int i=0; i<n-2; i++){
+            const int a0=points[i][0], a1=points[i][1];
+            for(int j=i+1; j<n-1; j++){
+                for(int k=j+1; k<n; k++){
+                    double area=0.5*((points[j][0]-a0)*(points[k][1]-a1)-(points[j][1]-a1)*(points[k][0]-a0));
+                    if (area<0) area=-area;
+                    maxArea=max(maxArea, area);
+
+                }
+            }
+        }
+        return maxArea;
+    }
+};
+
+
 
 
 // # # # # ## # # # ## # # # ## # # # ## # # # ## # # # ## # # # ## # # # #
