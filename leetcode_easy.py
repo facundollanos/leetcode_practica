@@ -1766,6 +1766,38 @@ class Solution(object):
         return max(area(*triangle)
             for triangle in itertools.combinations(points, 3))
 
+# 819. Most Common Word
+class Solution:
+    def mostCommonWord(self, paragraph: str, banned: List[str]) -> str:
+        #1). replace the punctuations with spaces,
+        #      and put all letters in lower case
+        normalized_str = ''.join([c.lower() if c.isalnum() else ' ' for c in paragraph])
+
+        #2). split the string into words
+        words = normalized_str.split()
+
+        word_count = defaultdict(int)
+        banned_words = set(banned)
+
+        #3). count the appearance of each word, excluding the banned words
+        for word in words:
+            if word not in banned_words:
+                word_count[word] += 1
+
+        #4). return the word with the highest frequency
+        return max(word_count.items(), key=operator.itemgetter(1))[0]
+
+
+# 821. Shortest Distance to a Character
+    def shortestToChar(self, S, C):
+        n, pos = len(S), -float('inf')
+        res = [n] * n
+        for i in range(n) + range(n)[::-1]:
+            if S[i] == C:
+                pos = i
+            res[i] = min(res[i], abs(i - pos))
+        return res
+
 
 
 
