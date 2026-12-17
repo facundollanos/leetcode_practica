@@ -1799,6 +1799,32 @@ class Solution:
         return res
 
 
+#824. Goat Latin
+class Solution:
+    def toGoatLatin(self, S: str) -> str:
+        def proc(idx, word):
+            if word[0] not in 'aeiouAEIOU':
+                word = word[1:] + word[0]
+
+            return word + 'ma' + ('a' * idx)
+
+        return ' '.join([proc(i, w) for i, w in enumerate(S.split(), 1)]) 
+
+
+# 830. Positions of Large Groups
+class Solution(object):
+    def largeGroupPositions(self, S):
+        ans = []
+        i = 0 # The start of each group
+        for j in xrange(len(S)):
+            if j == len(S) - 1 or S[j] != S[j+1]:
+                # Here, [i, j] represents a group.
+                if j-i+1 >= 3:
+                    ans.append([i, j])
+                i = j+1
+        return ans
+
+
 
 
 # # # # ## # # # ## # # # ## # # # # # # # # ## # # # #
